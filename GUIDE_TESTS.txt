@@ -1,0 +1,64 @@
+GUIDE DE TEST, ETAPE PAR ETAPE
+==============================
+Toutes les commandes se tapent dans un terminal, depuis le dossier du projet :
+
+    cd ~/Projects/MiniProjet_HPC
+
+ETAPE 0 - Verifier les outils (une seule fois)
+    gcc --version
+    mpicc --version
+    valgrind --version
+    python3 -c "import tkinter; print('tkinter OK')"
+  Si l'un manque :  sudo apt install build-essential openmpi-bin libopenmpi-dev valgrind python3-tk
+
+ETAPE 1 - Compiler
+    make clean
+    make all
+  Attendu : aucune ligne "warning" ni "error". Cree main_seq, main_openmp, main_mpi,
+  rle_seq, rle_openmp, rle_mpi.
+
+ETAPE 2 - Le plus simple : l'interface graphique
+    make test-gui
+  - "Tout lancer" : lance les 8 suites (environ 1 a 2 minutes).
+  - Chaque ligne passe de ○ a "OK" (vert) ou "ECHEC" (rouge).
+  - Cliquer sur une suite affiche son journal complet a droite.
+  - Attendu en bas : "Tout est reussi : 8 suites, 291 tests".
+  Sans fenetre (resume en texte) :   python3 tests/gui_tests.py --cli
+
+ETAPE 3 - Ou lancer les tests un par un en terminal
+  a) Tests fonctionnels (resultats parallele == sequentiel)
+         make test         attendu : 41, 83 et 45 verifications, 0 echec
+         make test-mpi     attendu : 36 + 24 executions, 0 echec
+  b) Memoire avec AddressSanitizer + UBSan
+         make test-asan    attendu : tout "OK", "0 echec(s)" 3 fois
+  c) Memoire avec valgrind
+         make test-valgrind   attendu : tout "OK", "0 echec(s)" 3 fois
+
+ETAPE 4 - Essayer les programmes a la main
+    ./main_seq --config data/config_demo.txt            (affichage de la grille)
+    ./main_openmp 4 --config data/config_perf.txt --quiet
+    mpirun -np 4 ./main_mpi --config data/config_perf.txt --quiet
+  Verifier que la ligne "Empreinte simulation" est IDENTIQUE dans les trois cas
+  (idem "Empreinte images" quand les images sont activees) : c'est la preuve que
+  les versions parallele et sequentielle donnent le meme resultat.
+    ./rle_seq --width 4096 --height 4096 --block 16
+    ./rle_openmp --threads 8
+    mpirun -np 4 ./rle_mpi --block 16
+  Attendu : "Aller-retour : OK" et "Flux = sequentiel : OK".
+
+ETAPE 5 - (facultatif) Mesures de performance et rapport
+    bash scripts/bench_rle.sh
+    bash scripts/bench_sim.sh
+    python3 rapport/generer_rapport.py       -> rapport/rapport.pdf
+  Les mesures durent longtemps ; fermer les autres programmes pendant ce temps.
+
+SI QUELQUE CHOSE ECHOUE
+  - ECHEC dans une suite : cliquer dessus dans la GUI, ou relancer seulement elle :
+        python3 tests/gui_tests.py --cli asan-mpi
+    Noms des suites : unit mpi asan-unit asan-omp asan-mpi vg-seq vg-omp vg-mpi
+  - "valgrind introuvable" : sudo apt install valgrind
+  - MPI plante sous ASan : ne pas lancer mpirun a la main avec les binaires ASan sans
+        export OMPI_MCA_pml=ob1 OMPI_MCA_osc='^ucx'
+    (les scripts de test le font deja).
+  - Avant de rendre le projet : remplacer [Nom Prenom 1] et [Nom Prenom 2] dans
+    rapport/generer_rapport.py puis relancer ce script.

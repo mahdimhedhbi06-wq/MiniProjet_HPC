@@ -1,0 +1,8 @@
+# Petite démonstration : grille 10 x 10, 3 robots
+N=10
+NB_ROBOTS=3
+NB_ITERATIONS=30
+NB_OBSTACLES=8
+SEUIL_BLOCAGE=5
+GRAINE=42
+AFFICHAGE=1

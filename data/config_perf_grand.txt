@@ -1,0 +1,10 @@
+# Tres grande instance de la simulation (100 000 robots) pour etudier le passage a l'echelle
+# de la phase de proposition. Images desactivees : on mesure la simulation seule.
+N=2000
+NB_ROBOTS=100000
+NB_ITERATIONS=300
+NB_OBSTACLES=100000
+SEUIL_BLOCAGE=5
+GRAINE=42
+AFFICHAGE=0
+IMAGES=0

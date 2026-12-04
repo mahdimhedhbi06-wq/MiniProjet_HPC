@@ -1,0 +1,10 @@
+# Grille 20 x 20 tres chargee : beaucoup de conflits, d'echanges et de blocages
+N=20
+NB_ROBOTS=60
+NB_ITERATIONS=150
+NB_OBSTACLES=30
+SEUIL_BLOCAGE=5
+GRAINE=7
+AFFICHAGE=0
+IMAGE_N=16
+VERIF=1

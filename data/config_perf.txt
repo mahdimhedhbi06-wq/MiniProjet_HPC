@@ -1,0 +1,11 @@
+# Grande instance pour les mesures de performance (toujours avec --quiet)
+N=1000
+NB_ROBOTS=1000
+NB_ITERATIONS=2000
+NB_OBSTACLES=50000
+SEUIL_BLOCAGE=5
+GRAINE=42
+AFFICHAGE=0
+# Images : largeur 512, hauteur 512 a 2048 (1 a 4 fois la largeur)
+IMAGES=1
+IMAGE_N=512

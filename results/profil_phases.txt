@@ -1,0 +1,10 @@
+data/config_perf.txt : 2000 iterations, total 0.071 s
+  compter        3.6 %
+  proposition   28.4 %  (0.020 s)
+  validation    50.5 %  (0.036 s)
+  mise a jour   17.5 %  (0.012 s)
+data/config_perf_grand.txt : 300 iterations, total 3.267 s
+  compter        1.2 %
+  proposition   25.5 %  (0.833 s)
+  validation    63.2 %  (2.064 s)
+  mise a jour   10.2 %  (0.332 s)

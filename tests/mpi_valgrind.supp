@@ -1,0 +1,11 @@
+# Open MPI 5 (PMIx) envoie des octets non initialises dans un writev() interne
+# (pmix_ptl_base_send_handler). Faux positif connu, hors de notre code :
+# seule cette signature est supprimee.
+{
+   pmix_writev_uninitialise
+   Memcheck:Param
+   writev(vector[1])
+   fun:writev
+   fun:pmix_ptl_base_send_handler
+   ...
+}

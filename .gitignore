@@ -1,0 +1,13 @@
+# fichiers generes
+build/
+build_asan/
+build_vg/
+main_seq
+main_openmp
+main_mpi
+rle_seq
+rle_openmp
+rle_mpi
+__pycache__/
+# anciens binaires du prototype
+old/
